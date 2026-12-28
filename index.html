@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- Only this page's own files may load; no outside scripts, connections or forms. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情境模擬：專案經理和 AI 專案管理助理的一個專案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+  <header>
+    <h1>情境模擬：你是專案經理，PM-Agent 是你的 AI 專案管理助理</h1>
+    <p>生活品牌「青序生活」想做活動報名系統。看<b>你（橘色）</b>和<b>AI 專案管理助理（藍色）</b>怎麼合作，從需求訪談做到上線。<span class="key"><span class="tool">綠色：存取資料</span></span></p>
+  </header>
+  <nav id="parts" aria-label="模擬的步驟，編號和流程圖相同"></nav>
+  <div id="memory"><span class="badge">04</span><strong id="memoryName"></strong><small>進度、決定和理由都記著，隔天、換對話都接得上</small></div>
+  <div class="stage">
+    <section class="talk" aria-label="你和 PM-Agent 的聊天視窗">
+      <div class="window">
+        <div class="bar-top"><span id="botFace"></span><div><strong id="botName"></strong><small>● PM-Agent，你的 AI 專案管理助理</small></div></div>
+        <div id="chat" tabindex="0" aria-label="對話內容"></div>
+        <div id="choices"></div>
+        <div class="type" aria-hidden="true"><span id="attached" hidden></span><span id="draft"></span><span class="send">↑</span></div>
+      </div>
+    </section>
+    <section class="frame" aria-label="辦公室">
+      <div class="view">
+        <canvas id="office" role="img" aria-label="像素辦公室：打光的人是你，藍色區域是 AI 專案管理助理"></canvas>
+        <div id="sheet" hidden><p id="sheetHead"></p><div class="load"><i id="sheetBar"></i></div><div id="sheetBody"></div></div>
+      </div>
+      <div class="player">
+        <button type="button" id="back">上一步</button>
+        <button type="button" id="play">暫停</button>
+        <button type="button" id="next">下一步</button>
+        <button type="button" id="speed" aria-pressed="false">⏩ 快轉</button>
+        <button type="button" id="auto" aria-pressed="true">自動播放：開</button>
+        <button type="button" id="real"></button>
+      </div>
+      <div class="intro"><span id="clock"></span><p id="where" class="where"></p><h2 id="head"></h2><p id="text"></p></div>
+      <div class="turns">
+        <p id="giveBox"><b>你給什麼</b><span id="give"></span></p>
+        <p id="aiBox"><b>AI 做什麼</b><span id="ai"></span></p>
+        <p id="decideBox"><b>你決定什麼</b><span id="decide"></span></p>
+      </div>
+    </section>
+  </div>
+  <section class="block">
+    <h2><span id="percent"></span>專案進度表：活動報名系統<small>跟著雲端計畫表自動更新</small></h2>
+    <div id="progress"></div>
+  </section>
+  <section class="block database">
+    <h2>專案資料庫<small>上班抓最新進度，白天記詳細進度，下班同步計畫表</small></h2>
+    <ul id="checks" aria-label="專案資料更新清單"></ul>
+    <div id="stores"></div>
+  </section>
+  <div id="result" hidden><strong>你負責回答和決定，PM-Agent 負責整理、記錄和追蹤。</strong>需求、計畫、每天的進度和驗收結果，都留在同一套專案資料裡。</div>
+  <footer>故事與數字都是虛構的示範，流程經過簡化。</footer>
+</main>
+<div id="cards" role="dialog" aria-modal="true" aria-labelledby="cardHead" hidden>
+  <div class="sheet-card">
+    <div class="card-top"><p id="cardHead"></p><button type="button" id="cardClose">回到情境</button></div>
+    <div id="cardTabs"></div>
+    <p class="card-note">同一個示範專案「活動報名系統」的實際操作畫面。情境為了好懂，簡化了任務和步驟。</p>
+    <div id="cardPicture" role="img"></div>
+  </div>
+</div>
+<script src="story.js"></script>
+<script src="play.js"></script>
+<script src="office.js"></script>
+</body>
+</html>
